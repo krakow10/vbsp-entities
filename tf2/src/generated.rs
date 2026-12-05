@@ -38,9 +38,14 @@ pub enum Entity<'a> {
     #[serde(rename = "dispenser_touch_trigger")]
     #[serde(borrow)]
     DispenserTouchTrigger(DispenserTouchTrigger<'a>),
+    #[serde(rename = "dynamic_prop")]
+    #[serde(borrow)]
+    DynamicProp(DynamicProp<'a>),
     #[serde(rename = "editor_text")]
     #[serde(borrow)]
     EditorText(EditorText<'a>),
+    #[serde(rename = "entity_soldier_statue")]
+    EntitySoldierStatue(EntitySoldierStatue),
     #[serde(rename = "entity_spawn_manager")]
     #[serde(borrow)]
     EntitySpawnManager(EntitySpawnManager<'a>),
@@ -53,6 +58,9 @@ pub enum Entity<'a> {
     #[serde(rename = "env_bubbles")]
     #[serde(borrow)]
     EnvBubbles(EnvBubbles<'a>),
+    #[serde(rename = "env_embers")]
+    #[serde(borrow)]
+    EnvEmbers(EnvEmbers<'a>),
     #[serde(rename = "env_entity_maker")]
     #[serde(borrow)]
     EnvEntityMaker(EnvEntityMaker<'a>),
@@ -65,6 +73,9 @@ pub enum Entity<'a> {
     #[serde(rename = "env_fog_controller")]
     #[serde(borrow)]
     EnvFogController(EnvFogController<'a>),
+    #[serde(rename = "env_global")]
+    #[serde(borrow)]
+    EnvGlobal(EnvGlobal<'a>),
     #[serde(rename = "env_glow")]
     #[serde(borrow)]
     EnvGlow(EnvGlow<'a>),
@@ -155,6 +166,9 @@ pub enum Entity<'a> {
     #[serde(rename = "filter_tf_damaged_by_weapon_in_slot")]
     #[serde(borrow)]
     FilterTfDamagedByWeaponInSlot(FilterTfDamagedByWeaponInSlot<'a>),
+    #[serde(rename = "filter_tf_player_can_cap")]
+    #[serde(borrow)]
+    FilterTfPlayerCanCap(FilterTfPlayerCanCap<'a>),
     #[serde(rename = "func_achievement")]
     #[serde(borrow)]
     FuncAchievement(FuncAchievement<'a>),
@@ -179,6 +193,9 @@ pub enum Entity<'a> {
     #[serde(rename = "func_clip_vphysics")]
     #[serde(borrow)]
     FuncClipVphysics(FuncClipVphysics<'a>),
+    #[serde(rename = "func_conveyor")]
+    #[serde(borrow)]
+    FuncConveyor(FuncConveyor<'a>),
     #[serde(rename = "func_croc")]
     #[serde(borrow)]
     FuncCroc(FuncCroc<'a>),
@@ -206,6 +223,9 @@ pub enum Entity<'a> {
     #[serde(rename = "func_flagdetectionzone")]
     #[serde(borrow)]
     FuncFlagdetectionzone(FuncFlagdetectionzone<'a>),
+    #[serde(rename = "func_guntarget")]
+    #[serde(borrow)]
+    FuncGuntarget(FuncGuntarget<'a>),
     #[serde(rename = "func_illusionary")]
     #[serde(borrow)]
     FuncIllusionary(FuncIllusionary<'a>),
@@ -230,6 +250,9 @@ pub enum Entity<'a> {
     #[serde(rename = "func_nav_prerequisite")]
     #[serde(borrow)]
     FuncNavPrerequisite(FuncNavPrerequisite<'a>),
+    #[serde(rename = "func_nobevel")]
+    #[serde(borrow)]
+    FuncNobevel(FuncNobevel<'a>),
     #[serde(rename = "func_nobuild")]
     #[serde(borrow)]
     FuncNobuild(FuncNobuild<'a>),
@@ -302,6 +325,9 @@ pub enum Entity<'a> {
     #[serde(rename = "func_water_analog")]
     #[serde(borrow)]
     FuncWaterAnalog(FuncWaterAnalog<'a>),
+    #[serde(rename = "funcbaseflex")]
+    #[serde(borrow)]
+    Funcbaseflex(Funcbaseflex<'a>),
     #[serde(rename = "game_end")]
     #[serde(borrow)]
     GameEnd(GameEnd<'a>),
@@ -311,6 +337,9 @@ pub enum Entity<'a> {
     #[serde(rename = "game_intro_viewpoint")]
     #[serde(borrow)]
     GameIntroViewpoint(GameIntroViewpoint<'a>),
+    #[serde(rename = "game_ragdoll_manager")]
+    #[serde(borrow)]
+    GameRagdollManager(GameRagdollManager<'a>),
     #[serde(rename = "game_round_win")]
     #[serde(borrow)]
     GameRoundWin(GameRoundWin<'a>),
@@ -335,6 +364,8 @@ pub enum Entity<'a> {
     #[serde(rename = "info_intermission")]
     #[serde(borrow)]
     InfoIntermission(InfoIntermission<'a>),
+    #[serde(rename = "info_ladder")]
+    InfoLadder(InfoLadder),
     #[serde(rename = "info_landmark")]
     #[serde(borrow)]
     InfoLandmark(InfoLandmark<'a>),
@@ -353,6 +384,8 @@ pub enum Entity<'a> {
     #[serde(rename = "info_passtime_ball_spawn")]
     #[serde(borrow)]
     InfoPasstimeBallSpawn(InfoPasstimeBallSpawn<'a>),
+    #[serde(rename = "info_player_deathmatch")]
+    InfoPlayerDeathmatch(InfoPlayerDeathmatch),
     #[serde(rename = "info_player_start")]
     InfoPlayerStart(InfoPlayerStart),
     #[serde(rename = "info_player_teamspawn")]
@@ -378,8 +411,9 @@ pub enum Entity<'a> {
     #[serde(rename = "item_ammopack_small")]
     #[serde(borrow)]
     ItemAmmopackSmall(ItemAmmopackSmall<'a>),
-    #[serde(rename = "item_healthammokit")]
-    ItemHealthammokit(ItemHealthammokit),
+    #[serde(rename = "item_armor")]
+    #[serde(borrow)]
+    ItemArmor(ItemArmor<'a>),
     #[serde(rename = "item_healthkit_full")]
     #[serde(borrow)]
     ItemHealthkitFull(ItemHealthkitFull<'a>),
@@ -438,7 +472,8 @@ pub enum Entity<'a> {
     #[serde(borrow)]
     MapobjCartDispenser(MapobjCartDispenser<'a>),
     #[serde(rename = "material_modify_control")]
-    MaterialModifyControl(MaterialModifyControl),
+    #[serde(borrow)]
+    MaterialModifyControl(MaterialModifyControl<'a>),
     #[serde(rename = "math_counter")]
     #[serde(borrow)]
     MathCounter(MathCounter<'a>),
@@ -472,12 +507,18 @@ pub enum Entity<'a> {
     #[serde(rename = "path_track")]
     #[serde(borrow)]
     PathTrack(PathTrack<'a>),
+    #[serde(rename = "phys_ballsocket")]
+    #[serde(borrow)]
+    PhysBallsocket(PhysBallsocket<'a>),
     #[serde(rename = "phys_constraint")]
     #[serde(borrow)]
     PhysConstraint(PhysConstraint<'a>),
     #[serde(rename = "phys_hinge")]
     #[serde(borrow)]
     PhysHinge(PhysHinge<'a>),
+    #[serde(rename = "phys_keepupright")]
+    #[serde(borrow)]
+    PhysKeepupright(PhysKeepupright<'a>),
     #[serde(rename = "phys_ragdollmagnet")]
     #[serde(borrow)]
     PhysRagdollmagnet(PhysRagdollmagnet<'a>),
@@ -520,6 +561,8 @@ pub enum Entity<'a> {
     #[serde(rename = "point_viewcontrol")]
     #[serde(borrow)]
     PointViewcontrol(PointViewcontrol<'a>),
+    #[serde(rename = "point_worldtext")]
+    PointWorldtext(PointWorldtext),
     #[serde(rename = "prop_door_rotating")]
     #[serde(borrow)]
     PropDoorRotating(PropDoorRotating<'a>),
@@ -710,12 +753,18 @@ pub enum Entity<'a> {
     #[serde(rename = "trigger_player_respawn_override")]
     #[serde(borrow)]
     TriggerPlayerRespawnOverride(TriggerPlayerRespawnOverride<'a>),
+    #[serde(rename = "trigger_proximity")]
+    #[serde(borrow)]
+    TriggerProximity(TriggerProximity<'a>),
     #[serde(rename = "trigger_push")]
     #[serde(borrow)]
     TriggerPush(TriggerPush<'a>),
     #[serde(rename = "trigger_rd_vault_trigger")]
     #[serde(borrow)]
     TriggerRdVaultTrigger(TriggerRdVaultTrigger<'a>),
+    #[serde(rename = "trigger_remove")]
+    #[serde(borrow)]
+    TriggerRemove(TriggerRemove<'a>),
     #[serde(rename = "trigger_remove_tf_player_condition")]
     #[serde(borrow)]
     TriggerRemoveTfPlayerCondition(TriggerRemoveTfPlayerCondition<'a>),
@@ -983,12 +1032,55 @@ pub struct DispenserTouchTrigger<'a> {
     pub targetname: &'a str,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct DynamicProp<'a> {
+    pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub body: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub disablebonefollowers: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub effects: bool,
+    pub fademindist: i32,
+    pub fadescale: f32,
+    pub maxanimtime: u8,
+    pub minanimtime: u8,
+    pub minhealthdmg: i32,
+    pub model: &'a str,
+    pub modelscale: f32,
+    pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub performancemode: bool,
+    pub physdamagescale: f32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub randomanimation: bool,
+    pub renderamt: u8,
+    pub rendercolor: Color,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub renderfx: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub rendermode: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub shadowcastdist: bool,
+    pub skin: u8,
+    pub solid: u8,
+    pub spawnflags: u32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub startdisabled: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub texframeindex: bool,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct EditorText<'a> {
     pub angles: Angles,
     pub color: Color,
     pub message: &'a str,
     pub origin: Vector,
     pub textsize: u8,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct EntitySoldierStatue {
+    pub angles: Angles,
+    pub origin: Vector,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct EntitySpawnManager<'a> {
@@ -1029,15 +1121,14 @@ pub struct EnvBeam<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub effects: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub framerate: bool,
+    pub framerate: u8,
     pub framestart: i32,
     pub hdrcolorscale: f32,
     pub life: f32,
     #[serde(default)]
     pub lightningend: Option<&'a str>,
     pub lightningstart: &'a str,
-    pub noiseamplitude: u8,
+    pub noiseamplitude: f32,
     pub origin: Vector,
     pub radius: u16,
     pub renderamt: u8,
@@ -1048,20 +1139,62 @@ pub struct EnvBeam<'a> {
     #[serde(default)]
     pub rendermode: bool,
     pub spawnflags: u32,
-    pub striketime: f32,
+    pub striketime: &'a str,
     pub targetname: &'a str,
     pub texture: &'a str,
-    pub texturescroll: u8,
+    pub texturescroll: &'a str,
     #[serde(deserialize_with = "deserialize_bool")]
     pub touchtype: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct EnvBubbles<'a> {
+    #[serde(default)]
+    pub angles: Option<Angles>,
     pub current: f32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     pub density: i32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub disablereceiveshadows: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub effects: bool,
     pub frequency: i32,
     pub model: &'a str,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
+    #[serde(default)]
+    pub renderamt: Option<i32>,
+    #[serde(default)]
+    pub rendercolor: Option<Color>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub renderfx: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub rendermode: bool,
     pub spawnflags: u32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub texframeindex: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub vrad_brush_cast_shadows: bool,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct EnvEmbers<'a> {
+    pub angles: Angles,
+    pub density: i32,
+    pub lifetime: i32,
+    pub model: &'a str,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub particletype: bool,
+    pub rendercolor: Color,
+    pub spawnflags: u32,
+    pub speed: i32,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct EnvEntityMaker<'a> {
@@ -1095,7 +1228,8 @@ pub struct EnvExplosion<'a> {
     #[serde(default)]
     pub ignoredentity: Option<&'a str>,
     pub imagnitude: u16,
-    pub iradiusoverride: u16,
+    #[serde(default)]
+    pub iradiusoverride: Option<u16>,
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
@@ -1133,6 +1267,9 @@ pub struct EnvFogController<'a> {
     #[serde(default)]
     pub foglerptime: Option<f32>,
     pub fogmaxdensity: f32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fogradial: bool,
     pub fogstart: f32,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -1168,6 +1305,13 @@ pub struct EnvFogController<'a> {
     pub zoomfogscale: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct EnvGlobal<'a> {
+    pub globalstate: &'a str,
+    pub origin: Vector,
+    pub spawnflags: u32,
+    pub targetname: &'a str,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct EnvGlow<'a> {
     pub angles: Angles,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -1179,7 +1323,7 @@ pub struct EnvGlow<'a> {
     #[serde(default)]
     pub frame: Option<f32>,
     pub framerate: f32,
-    pub glowproxysize: u8,
+    pub glowproxysize: f32,
     pub hdrcolorscale: f32,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -1241,9 +1385,12 @@ pub struct EnvLightglow<'a> {
     #[serde(default)]
     pub _light: Option<LightColor>,
     pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     pub glowproxysize: f32,
     pub hdrcolorscale: f32,
-    pub horizontalglowsize: u8,
+    pub horizontalglowsize: f32,
     pub maxdist: f32,
     pub mindist: i32,
     pub origin: Vector,
@@ -1251,6 +1398,9 @@ pub struct EnvLightglow<'a> {
     pub outermaxdist: Option<u16>,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub renderamt: Option<i32>,
     pub rendercolor: Color,
@@ -1262,13 +1412,23 @@ pub struct EnvLightglow<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct EnvPhysexplosion<'a> {
-    pub inner_radius: f32,
+    #[serde(default)]
+    pub inner_radius: Option<f32>,
     pub magnitude: f32,
+    #[serde(default)]
+    pub onuser1: Option<&'a str>,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     #[serde(default)]
     pub radius: Option<f32>,
     pub spawnflags: u32,
     pub targetname: &'a str,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub teamnum: bool,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct EnvScreenoverlay<'a> {
@@ -1355,24 +1515,42 @@ pub struct EnvShooter<'a> {
 pub struct EnvSmokestack<'a> {
     pub angles: Angles,
     pub basespread: u8,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub effects: bool,
     pub endsize: u8,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub initialstate: bool,
     pub jetlength: u16,
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     pub rate: u8,
     pub renderamt: u8,
     pub rendercolor: Color,
-    pub roll: u8,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub renderfx: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub rendermode: bool,
+    #[serde(default)]
+    pub roll: Option<u8>,
     pub smokematerial: &'a str,
     pub speed: u8,
     pub spreadspeed: u8,
     pub startsize: u8,
     #[serde(default)]
     pub targetname: Option<&'a str>,
-    pub twist: u8,
+    #[serde(default)]
+    pub twist: Option<i32>,
     #[serde(default)]
     pub windangle: Option<i32>,
     #[serde(default)]
@@ -1382,6 +1560,14 @@ pub struct EnvSmokestack<'a> {
 pub struct EnvSoundscape<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(default)]
+    pub onuser1: Option<&'a str>,
+    #[serde(default)]
+    pub onuser2: Option<&'a str>,
+    #[serde(default)]
+    pub onuser3: Option<&'a str>,
+    #[serde(default)]
+    pub onuser4: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
     pub position0: Option<&'a str>,
@@ -1401,6 +1587,8 @@ pub struct EnvSoundscape<'a> {
     pub position7: Option<&'a str>,
     pub radius: f32,
     pub soundscape: &'a str,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
@@ -1471,6 +1659,9 @@ pub struct EnvSprite<'a> {
     pub angles: Option<Angles>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -1478,7 +1669,10 @@ pub struct EnvSprite<'a> {
     #[serde(default)]
     pub fademaxdist: Option<u16>,
     #[serde(default)]
-    pub fademindist: Option<u16>,
+    pub fademindist: Option<i32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fadescale: bool,
     #[serde(default)]
     pub frame: Option<f32>,
     pub framerate: f32,
@@ -1493,8 +1687,11 @@ pub struct EnvSprite<'a> {
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     pub renderamt: u8,
-    pub rendercolor: &'a str,
+    pub rendercolor: Color,
     #[serde(default)]
     pub renderfx: Option<u8>,
     pub rendermode: u8,
@@ -1552,7 +1749,12 @@ pub struct EnvSun<'a> {
     pub pitch: Option<f32>,
     pub rendercolor: Color,
     pub size: i32,
-    pub use_angles: i32,
+    #[serde(default)]
+    pub target: Option<&'a str>,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
+    #[serde(default)]
+    pub use_angles: Option<i32>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct EnvTexturetoggle<'a> {
@@ -1606,11 +1808,15 @@ pub struct EyeballBoss<'a> {
 pub struct FilterActivatorClass<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
-    pub filterclass: &'a str,
+    #[serde(default)]
+    pub filterclass: Option<&'a str>,
     #[serde(default)]
     pub negated: Option<Negated>,
     pub origin: Vector,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FilterActivatorName<'a> {
@@ -1697,7 +1903,8 @@ pub struct FilterTfBotHasTag<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FilterTfClass<'a> {
-    pub negated: Negated,
+    #[serde(default)]
+    pub negated: Option<Negated>,
     pub origin: Vector,
     pub targetname: &'a str,
     pub tfclass: i32,
@@ -1712,12 +1919,21 @@ pub struct FilterTfCondition<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FilterTfDamagedByWeaponInSlot<'a> {
-    pub negated: Negated,
+    #[serde(default)]
+    pub negated: Option<Negated>,
     pub origin: Vector,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     pub targetname: &'a str,
     pub weaponslot: u8,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct FilterTfPlayerCanCap<'a> {
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub negated: bool,
+    pub origin: Vector,
+    pub targetname: &'a str,
+    pub teamnum: u8,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncAchievement<'a> {
@@ -1739,6 +1955,9 @@ pub struct FuncAchievement<'a> {
 pub struct FuncAreaportal<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub effects: bool,
     #[serde(default)]
     pub origin: Option<Vector>,
     pub portalnumber: i32,
@@ -1775,6 +1994,8 @@ pub struct FuncAreaportalwindow<'a> {
 pub struct FuncBreakable<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(default)]
+    pub damagefilter: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -1802,7 +2023,11 @@ pub struct FuncBreakable<'a> {
     pub nodamageforces: bool,
     #[serde(default)]
     pub onbreak: Option<&'a str>,
+    #[serde(default)]
+    pub ontakedamage: Option<&'a str>,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     pub performancemode: u8,
     pub physdamagescale: f32,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -1828,9 +2053,8 @@ pub struct FuncBreakable<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncBrush<'a> {
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub _minlight: bool,
+    pub _minlight: Option<f32>,
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -1842,6 +2066,11 @@ pub struct FuncBrush<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub effects: bool,
+    #[serde(default)]
+    pub fademindist: Option<i32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fadescale: bool,
     #[serde(default)]
     pub inputfilter: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -1857,6 +2086,8 @@ pub struct FuncBrush<'a> {
     pub model: Option<&'a str>,
     #[serde(default)]
     pub onfullyopen: Option<&'a str>,
+    #[serde(default)]
+    pub onopen: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
@@ -1889,6 +2120,9 @@ pub struct FuncBrush<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncButton<'a> {
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub _minlight: bool,
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(default)]
@@ -1901,14 +2135,16 @@ pub struct FuncButton<'a> {
     pub effects: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub gmod_allowphysgun: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub health: bool,
     pub lip: i32,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub locked_sentence: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub locked_sound: bool,
+    pub locked_sound: Option<u8>,
     pub model: &'a str,
     pub movedir: Vector,
     pub ondamaged: &'a str,
@@ -1937,9 +2173,8 @@ pub struct FuncButton<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub unlocked_sentence: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub unlocked_sound: bool,
+    pub unlocked_sound: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub vrad_brush_cast_shadows: bool,
@@ -1994,7 +2229,25 @@ pub struct FuncClipVphysics<'a> {
     #[serde(default)]
     pub rendercolor: Option<Color>,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub startdisabled: bool,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct FuncConveyor<'a> {
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub disablereceiveshadows: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub disableshadows: bool,
+    pub model: &'a str,
+    pub movedir: Vector,
+    pub renderamt: u8,
+    pub rendercolor: Color,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub renderfx: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub rendermode: bool,
+    pub spawnflags: u32,
+    pub speed: u16,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncCroc<'a> {
@@ -2028,9 +2281,8 @@ pub struct FuncDetailBlocker<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncDoor<'a> {
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub _minlight: bool,
+    pub _minlight: Option<f32>,
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(default)]
@@ -2047,12 +2299,20 @@ pub struct FuncDoor<'a> {
     #[serde(default)]
     pub effects: bool,
     #[serde(default)]
+    pub fademindist: Option<i32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fadescale: bool,
+    #[serde(default)]
     pub filtername: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     pub forceclosed: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub health: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub ignobluebris: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub ignoredebris: bool,
@@ -2063,18 +2323,25 @@ pub struct FuncDoor<'a> {
     pub locked_sentence: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     pub loopmovesound: bool,
+    #[serde(default)]
+    pub master: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub maxdxlevel: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub mindxlevel: bool,
-    pub model: &'a str,
+    #[serde(default)]
+    pub model: Option<&'a str>,
     pub movedir: Vector,
     #[serde(default)]
     pub noise1: Option<&'a str>,
     #[serde(default)]
     pub noise2: Option<&'a str>,
+    #[serde(default)]
+    pub onblockedclosing: Option<&'a str>,
+    #[serde(default)]
+    pub onblockedopening: Option<&'a str>,
     #[serde(default)]
     pub onclose: Option<&'a str>,
     #[serde(default)]
@@ -2089,8 +2356,10 @@ pub struct FuncDoor<'a> {
     pub renderamt: u8,
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub renderfx: bool,
-    pub rendermode: u8,
+    #[serde(default)]
+    pub rendermode: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub solid: bool,
@@ -2115,6 +2384,8 @@ pub struct FuncDoor<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncDoorRotating<'a> {
+    #[serde(default)]
+    pub _minlight: Option<f32>,
     pub angles: Angles,
     #[serde(default)]
     pub closesound: Option<&'a str>,
@@ -2148,11 +2419,17 @@ pub struct FuncDoorRotating<'a> {
     #[serde(default)]
     pub noise2: Option<&'a str>,
     #[serde(default)]
+    pub onblockedclosing: Option<&'a str>,
+    #[serde(default)]
+    pub onblockedopening: Option<&'a str>,
+    #[serde(default)]
     pub onclose: Option<&'a str>,
     #[serde(default)]
     pub onfullyclosed: Option<&'a str>,
     #[serde(default)]
     pub onfullyopen: Option<&'a str>,
+    #[serde(default)]
+    pub onlockeduse: Option<&'a str>,
     #[serde(default)]
     pub onopen: Option<&'a str>,
     pub origin: Vector,
@@ -2181,7 +2458,7 @@ pub struct FuncDoorRotating<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub vrad_brush_cast_shadows: bool,
-    pub wait: i32,
+    pub wait: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncDustcloud<'a> {
@@ -2193,13 +2470,14 @@ pub struct FuncDustcloud<'a> {
     pub lifetimemax: u8,
     pub lifetimemin: u8,
     pub model: &'a str,
-    pub sizemax: u8,
-    pub sizemin: u8,
+    pub sizemax: u16,
+    pub sizemin: u16,
     pub spawnrate: u8,
     pub speedmax: u16,
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncDustmotes<'a> {
@@ -2236,6 +2514,7 @@ pub struct FuncFishPool<'a> {
 pub struct FuncFlagAlert<'a> {
     pub alert_delay: i32,
     pub model: &'a str,
+    pub ontriggeredbyteam2: &'a str,
     #[serde(deserialize_with = "deserialize_bool")]
     pub playsound: bool,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -2249,10 +2528,15 @@ pub struct FuncFlagdetectionzone<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub alarm: bool,
+    #[serde(default)]
+    pub angles: Option<Angles>,
     pub model: &'a str,
     #[serde(default)]
+    pub ondroppedflag: Option<&'a str>,
+    #[serde(default)]
     pub onendtouchflag: Option<&'a str>,
-    pub onstarttouchflag: &'a str,
+    #[serde(default)]
+    pub onstarttouchflag: Option<&'a str>,
     #[serde(default)]
     pub origin: Option<Vector>,
     #[serde(default)]
@@ -2264,7 +2548,25 @@ pub struct FuncFlagdetectionzone<'a> {
     pub teamnum: u8,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct FuncGuntarget<'a> {
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub disablereceiveshadows: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub health: bool,
+    pub model: &'a str,
+    pub renderamt: u8,
+    pub rendercolor: Color,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub renderfx: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub rendermode: bool,
+    pub speed: u8,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct FuncIllusionary<'a> {
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub _minlight: bool,
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -2282,6 +2584,9 @@ pub struct FuncIllusionary<'a> {
     pub fademindist: Option<i32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub fadescale: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub maxdxlevel: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -2296,6 +2601,9 @@ pub struct FuncIllusionary<'a> {
     pub renderfx: bool,
     #[serde(default)]
     pub rendermode: Option<u8>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub skin: bool,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(default)]
@@ -2311,7 +2619,7 @@ pub struct FuncIllusionary<'a> {
 pub struct FuncLod<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
-    pub disappeardist: u16,
+    pub disappeardist: i32,
     #[serde(default)]
     pub model: Option<&'a str>,
     #[serde(default)]
@@ -2369,7 +2677,8 @@ pub struct FuncMovelinear<'a> {
     pub movedistance: u16,
     #[serde(default)]
     pub onfullyclosed: Option<&'a str>,
-    pub onfullyopen: &'a str,
+    #[serde(default)]
+    pub onfullyopen: Option<&'a str>,
     pub origin: Vector,
     pub renderamt: u8,
     pub rendercolor: Color,
@@ -2449,6 +2758,10 @@ pub struct FuncNavPrerequisite<'a> {
     pub value: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct FuncNobevel<'a> {
+    pub model: &'a str,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct FuncNobuild<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -2476,6 +2789,9 @@ pub struct FuncNobuild<'a> {
     pub origin: Option<Vector>,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub solid: bool,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -2490,6 +2806,9 @@ pub struct FuncNobuild<'a> {
 pub struct FuncNogrenades<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub effects: bool,
     #[serde(default)]
     pub filtername: Option<&'a str>,
     pub model: &'a str,
@@ -2498,10 +2817,12 @@ pub struct FuncNogrenades<'a> {
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub startdisabled: bool,
     #[serde(default)]
     pub targetname: Option<&'a str>,
-    pub teamnum: u8,
+    #[serde(default)]
+    pub teamnum: Option<u8>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncOccluder<'a> {
@@ -2562,8 +2883,7 @@ pub struct FuncPhysbox<'a> {
     pub gibdir: Vector,
     #[serde(deserialize_with = "deserialize_bool")]
     pub health: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub massscale: bool,
+    pub massscale: u8,
     pub material: i32,
     pub model: &'a str,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -2587,7 +2907,8 @@ pub struct FuncPhysbox<'a> {
     pub rendermode: bool,
     pub spawnflags: u32,
     pub spawnobject: i32,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncPhysboxMultiplayer<'a> {
@@ -2648,8 +2969,7 @@ pub struct FuncPhysboxMultiplayer<'a> {
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
     pub renderfx: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub rendermode: bool,
+    pub rendermode: u8,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -2728,6 +3048,9 @@ pub struct FuncRespawnflag<'a> {
 pub struct FuncRespawnroom<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub effects: bool,
     #[serde(default)]
     pub filtername: Option<&'a str>,
     pub model: &'a str,
@@ -2738,6 +3061,8 @@ pub struct FuncRespawnroom<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub rendermode: bool,
+    #[serde(default)]
+    pub respawnroomname: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub solid: bool,
@@ -2780,6 +3105,8 @@ pub struct FuncRespawnroomvisualizer<'a> {
     #[serde(default)]
     pub onopen: Option<&'a str>,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     pub renderamt: u8,
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -2796,8 +3123,7 @@ pub struct FuncRespawnroomvisualizer<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub solidbsp: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub solidity: bool,
+    pub solidity: u8,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
@@ -2866,6 +3192,8 @@ pub struct FuncSmokevolume<'a> {
     pub rotationspeed: u8,
     #[serde(default)]
     pub spawnflags: Option<u32>,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncSuggestedBuild<'a> {
@@ -2890,11 +3218,13 @@ pub struct FuncSuggestedBuild<'a> {
 pub struct FuncTanktrain<'a> {
     pub bank: f32,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disableshadows: bool,
     pub dmg: f32,
-    pub health: u32,
+    pub health: f32,
     pub height: f32,
     pub model: &'a str,
     pub movesoundmaxpitch: u8,
@@ -2932,9 +3262,8 @@ pub struct FuncTfbotHint<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncTracktrain<'a> {
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub _minlight: bool,
+    pub _minlight: Option<f32>,
     #[serde(default)]
     pub angles: Option<Angles>,
     pub bank: f32,
@@ -2949,11 +3278,16 @@ pub struct FuncTracktrain<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub effects: bool,
+    #[serde(default)]
+    pub fademindist: Option<i32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fadescale: bool,
     pub height: f32,
     #[serde(default)]
-    pub manualaccelspeed: Option<u8>,
+    pub manualaccelspeed: Option<f32>,
     #[serde(default)]
-    pub manualdecelspeed: Option<u8>,
+    pub manualdecelspeed: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub manualspeedchanges: bool,
@@ -2964,6 +3298,8 @@ pub struct FuncTracktrain<'a> {
     #[serde(default)]
     pub mindxlevel: bool,
     pub model: &'a str,
+    #[serde(default)]
+    pub movepingsound: Option<&'a str>,
     #[serde(default)]
     pub movesound: Option<&'a str>,
     pub movesoundmaxpitch: u16,
@@ -2992,7 +3328,7 @@ pub struct FuncTracktrain<'a> {
     pub renderfx: bool,
     pub rendermode: u8,
     pub spawnflags: u32,
-    pub speed: u8,
+    pub speed: u16,
     #[serde(default)]
     pub startsound: Option<&'a str>,
     pub startspeed: f32,
@@ -3000,7 +3336,8 @@ pub struct FuncTracktrain<'a> {
     pub stopsound: Option<&'a str>,
     #[serde(default)]
     pub target: Option<&'a str>,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub texframeindex: bool,
@@ -3009,6 +3346,8 @@ pub struct FuncTracktrain<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub vrad_brush_cast_shadows: bool,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
     pub wheels: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -3039,8 +3378,7 @@ pub struct FuncWall<'a> {
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
     pub renderfx: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub rendermode: bool,
+    pub rendermode: u8,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncWallToggle<'a> {
@@ -3060,7 +3398,8 @@ pub struct FuncWallToggle<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct FuncWaterAnalog<'a> {
-    pub angles: Angles,
+    #[serde(default)]
+    pub angles: Option<Angles>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub blockdamage: bool,
@@ -3074,14 +3413,17 @@ pub struct FuncWaterAnalog<'a> {
     pub movedir: Vector,
     pub movedistance: u16,
     pub origin: Vector,
-    pub renderamt: u8,
-    pub rendercolor: Color,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
+    #[serde(default)]
+    pub renderamt: Option<u8>,
+    #[serde(default)]
+    pub rendercolor: Option<Color>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub renderfx: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub rendermode: bool,
+    pub rendermode: Option<u8>,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     pub speed: u8,
@@ -3098,6 +3440,25 @@ pub struct FuncWaterAnalog<'a> {
     pub vrad_brush_cast_shadows: bool,
     #[serde(default)]
     pub waveheight: Option<f32>,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct Funcbaseflex<'a> {
+    pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub disableshadows: bool,
+    pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
+    #[serde(default)]
+    pub rendermode: Option<u8>,
+    pub targetname: &'a str,
+    pub vscripts: &'a str,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct GameEnd<'a> {
@@ -3130,6 +3491,13 @@ pub struct GameIntroViewpoint<'a> {
     pub time_delay: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct GameRagdollManager<'a> {
+    pub maxragdollcount: u8,
+    pub maxragdollcountdx8: u8,
+    pub origin: Vector,
+    pub targetname: &'a str,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct GameRoundWin<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
@@ -3140,6 +3508,8 @@ pub struct GameRoundWin<'a> {
     #[serde(default)]
     pub onuser1: Option<&'a str>,
     pub origin: Vector,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub switch_teams: bool,
@@ -3153,7 +3523,8 @@ pub struct GameText<'a> {
     pub channel: i32,
     pub color: Color,
     pub color2: Color,
-    pub effect: i32,
+    #[serde(default)]
+    pub effect: Option<i32>,
     pub fadein: f32,
     pub fadeout: f32,
     pub fxtime: f32,
@@ -3247,15 +3618,35 @@ pub struct HeadlessHatman<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct InfoCameraLink<'a> {
-    pub angles: Angles,
+    #[serde(default)]
+    pub angles: Option<Angles>,
     pub origin: Vector,
     pub pointcamera: &'a str,
     pub target: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct InfoIntermission<'a> {
     pub origin: Vector,
-    pub target: &'a str,
+    #[serde(default)]
+    pub target: Option<&'a str>,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct InfoLadder {
+    #[serde(rename = "maxs.x")]
+    pub maxs_x: f32,
+    #[serde(rename = "maxs.y")]
+    pub maxs_y: f32,
+    #[serde(rename = "maxs.z")]
+    pub maxs_z: f32,
+    #[serde(rename = "mins.x")]
+    pub mins_x: f32,
+    #[serde(rename = "mins.y")]
+    pub mins_y: f32,
+    #[serde(rename = "mins.z")]
+    pub mins_z: f32,
+    pub origin: Vector,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct InfoLandmark<'a> {
@@ -3270,6 +3661,8 @@ pub struct InfoLandmark<'a> {
 pub struct InfoNull<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(default)]
+    pub model: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
     pub targetname: Option<&'a str>,
@@ -3281,6 +3674,9 @@ pub struct InfoObserverPoint<'a> {
     pub associated_team_entity: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub defaultwelcome: bool,
     #[serde(default)]
     pub fov: Option<f32>,
@@ -3290,6 +3686,11 @@ pub struct InfoObserverPoint<'a> {
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
@@ -3364,6 +3765,9 @@ pub struct InfoParticleSystem<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub cpoint7_parent: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(default)]
     pub effect_name: Option<&'a str>,
     #[serde(default)]
@@ -3378,6 +3782,12 @@ pub struct InfoParticleSystem<'a> {
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub solid: bool,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -3388,12 +3798,19 @@ pub struct InfoParticleSystem<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct InfoPasstimeBallSpawn<'a> {
+    #[serde(default)]
+    pub onspawnball: Option<&'a str>,
     pub origin: Vector,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
     #[serde(default)]
     pub targetname: Option<&'a str>,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct InfoPlayerDeathmatch {
+    pub angles: Angles,
+    pub origin: Vector,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct InfoPlayerStart {
@@ -3409,6 +3826,12 @@ pub struct InfoPlayerTeamspawn<'a> {
     pub angles: Angles,
     #[serde(default)]
     pub controlpoint: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub effects: bool,
     #[serde(default)]
     pub goal_activation: Option<u8>,
     #[serde(default)]
@@ -3423,7 +3846,13 @@ pub struct InfoPlayerTeamspawn<'a> {
     pub model: Option<&'a str>,
     #[serde(default)]
     pub modelscale: Option<f32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub name: bool,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub round_bluespawn: Option<&'a str>,
     #[serde(default)]
@@ -3462,11 +3891,17 @@ pub struct InfoPowerupSpawn {
 #[derive(Debug, Clone, Deserialize)]
 pub struct InfoTarget<'a> {
     pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(default)]
     pub model: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(default)]
@@ -3486,12 +3921,16 @@ pub struct InfoTeleportDestination<'a> {
     pub parentname: Option<&'a str>,
     #[serde(default)]
     pub spawnflags: Option<u32>,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct Infodecal<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub lowpriority: bool,
     pub origin: Vector,
     pub texture: &'a str,
 }
@@ -3504,6 +3943,9 @@ pub struct ItemAmmopackFull<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub body: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub disablereceiveshadows: bool,
@@ -3524,6 +3966,9 @@ pub struct ItemAmmopackFull<'a> {
     #[serde(default)]
     pub onplayertouch: Option<&'a str>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub renderamt: Option<u8>,
     #[serde(default)]
@@ -3572,6 +4017,9 @@ pub struct ItemAmmopackMedium<'a> {
     pub body: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -3590,6 +4038,9 @@ pub struct ItemAmmopackMedium<'a> {
     #[serde(default)]
     pub onplayertouch: Option<&'a str>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub powerup_model: Option<&'a str>,
     #[serde(default)]
@@ -3640,6 +4091,9 @@ pub struct ItemAmmopackSmall<'a> {
     pub body: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -3656,6 +4110,9 @@ pub struct ItemAmmopackSmall<'a> {
     #[serde(default)]
     pub modelscale: Option<f32>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub powerup_model: Option<&'a str>,
     #[serde(default)]
@@ -3697,16 +4154,11 @@ pub struct ItemAmmopackSmall<'a> {
     pub texframeindex: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
-pub struct ItemHealthammokit {
-    pub angles: Angles,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub automaterialize: bool,
-    pub fademindist: i32,
-    pub fadescale: f32,
-    pub modelscale: f32,
+pub struct ItemArmor<'a> {
+    #[serde(default)]
+    pub name: Option<&'a str>,
+    pub onplayertouch: &'a str,
     pub origin: Vector,
-    pub renderamt: u8,
-    pub rendercolor: Color,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct ItemHealthkitFull<'a> {
@@ -3717,6 +4169,9 @@ pub struct ItemHealthkitFull<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub body: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub disableshadows: bool,
@@ -3732,6 +4187,9 @@ pub struct ItemHealthkitFull<'a> {
     #[serde(default)]
     pub modelscale: Option<f32>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub powerup_model: Option<&'a str>,
     #[serde(default)]
@@ -3777,6 +4235,9 @@ pub struct ItemHealthkitMedium<'a> {
     pub body: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -3801,6 +4262,9 @@ pub struct ItemHealthkitMedium<'a> {
     #[serde(default)]
     pub onplayertouch: Option<&'a str>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub powerup_model: Option<&'a str>,
     #[serde(default)]
@@ -3851,6 +4315,9 @@ pub struct ItemHealthkitSmall<'a> {
     pub body: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -3869,6 +4336,9 @@ pub struct ItemHealthkitSmall<'a> {
     #[serde(default)]
     pub onplayertouch: Option<&'a str>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub powerup_model: Option<&'a str>,
     #[serde(default)]
@@ -3911,6 +4381,9 @@ pub struct ItemHealthkitSmall<'a> {
 #[derive(Debug, Clone, Deserialize)]
 pub struct ItemTeamflag<'a> {
     pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub disablebonefollowers: bool,
@@ -3986,6 +4459,9 @@ pub struct ItemTeamflag<'a> {
     pub performancemode: bool,
     #[serde(default)]
     pub physdamagescale: Option<f32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub pointvalue: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -4038,6 +4514,8 @@ pub struct ItemTeamflag<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub visiblewhendisabled: bool,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct KeyframeRope<'a> {
@@ -4054,19 +4532,33 @@ pub struct KeyframeRope<'a> {
     pub collide: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub cycle: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub dangling: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub maxdxlevel: bool,
     #[serde(default)]
     pub mindxlevel: Option<u8>,
-    pub movespeed: u16,
+    #[serde(default)]
+    pub movespeed: Option<u16>,
+    #[serde(default)]
+    pub newkey1: Option<&'a str>,
+    #[serde(default)]
+    #[serde(rename = "newkey1#1")]
+    pub newkey1_1: Option<&'a str>,
     #[serde(default)]
     pub nextkey: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub nowind: bool,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub positioninterpolator: Option<u8>,
     #[serde(default)]
@@ -4085,6 +4577,8 @@ pub struct KeyframeRope<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub usewind: bool,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
     pub width: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -4141,7 +4635,7 @@ pub struct Light<'a> {
 pub struct LightEnvironment<'a> {
     pub _ambient: LightColor,
     pub _ambienthdr: &'a str,
-    pub _ambientscalehdr: u8,
+    pub _ambientscalehdr: f32,
     pub _light: LightColor,
     pub _lighthdr: &'a str,
     pub _lightscalehdr: f32,
@@ -4149,7 +4643,8 @@ pub struct LightEnvironment<'a> {
     #[serde(default)]
     pub defaultstyle: Option<i32>,
     pub origin: Vector,
-    pub pitch: Angles,
+    #[serde(default)]
+    pub pitch: Option<Angles>,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(default)]
@@ -4159,7 +4654,10 @@ pub struct LightEnvironment<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct LightSpot<'a> {
-    pub _cone: u8,
+    #[serde(default)]
+    #[serde(rename = "0")]
+    pub _0: Option<i32>,
+    pub _cone: f32,
     #[serde(default)]
     pub _cone2: Option<u8>,
     #[serde(default)]
@@ -4171,13 +4669,13 @@ pub struct LightSpot<'a> {
     pub _fifty_percent_distance: Option<u16>,
     #[serde(default)]
     pub _hardfalloff: Option<u16>,
-    pub _inner_cone: u8,
+    pub _inner_cone: f32,
     pub _light: LightColor,
     pub _lighthdr: &'a str,
     pub _lightscalehdr: f32,
     #[serde(default)]
-    pub _linear_attn: Option<u8>,
-    pub _quadratic_attn: u16,
+    pub _linear_attn: Option<f32>,
+    pub _quadratic_attn: f32,
     #[serde(default)]
     pub _zero_percent_distance: Option<u16>,
     pub angles: Angles,
@@ -4185,9 +4683,8 @@ pub struct LightSpot<'a> {
     pub comment: Option<&'a str>,
     #[serde(default)]
     pub defaultstyle: Option<i32>,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub fademaxdist: bool,
+    pub fademaxdist: Option<u16>,
     #[serde(default)]
     pub fademindist: Option<i32>,
     #[serde(default)]
@@ -4197,6 +4694,8 @@ pub struct LightSpot<'a> {
     pub pattern: Option<&'a str>,
     #[serde(default)]
     pub pitch: Option<Angles>,
+    #[serde(default)]
+    pub skin: Option<u8>,
     #[serde(default)]
     pub spawnflags: Option<u32>,
     #[serde(default)]
@@ -4230,8 +4729,11 @@ pub struct LogicBranch<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub initialvalue: bool,
-    pub onfalse: &'a str,
+    #[serde(default)]
+    pub onfalse: Option<&'a str>,
     pub ontrue: &'a str,
+    #[serde(default)]
+    pub onuser1: Option<&'a str>,
     pub origin: Vector,
     pub targetname: &'a str,
 }
@@ -4242,11 +4744,17 @@ pub struct LogicBranchListener<'a> {
     pub branch02: Option<&'a str>,
     #[serde(default)]
     pub branch03: Option<&'a str>,
+    #[serde(default)]
+    pub branch04: Option<&'a str>,
+    #[serde(default)]
+    pub branch05: Option<&'a str>,
     pub onallfalse: &'a str,
     pub onalltrue: &'a str,
-    pub onmixed: &'a str,
+    #[serde(default)]
+    pub onmixed: Option<&'a str>,
     pub origin: Vector,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct LogicCase<'a> {
@@ -4273,13 +4781,13 @@ pub struct LogicCase<'a> {
     #[serde(default)]
     pub case10: Option<u8>,
     #[serde(default)]
-    pub case11: Option<u8>,
+    pub case11: Option<i32>,
     #[serde(default)]
     pub case12: Option<u8>,
     #[serde(default)]
     pub case13: Option<u8>,
     #[serde(default)]
-    pub case14: Option<u8>,
+    pub case14: Option<i32>,
     #[serde(default)]
     pub case15: Option<u8>,
     #[serde(default)]
@@ -4287,8 +4795,7 @@ pub struct LogicCase<'a> {
     pub oncase01: &'a str,
     pub oncase02: &'a str,
     pub oncase03: &'a str,
-    #[serde(default)]
-    pub oncase04: Option<&'a str>,
+    pub oncase04: &'a str,
     #[serde(default)]
     pub oncase05: Option<&'a str>,
     #[serde(default)]
@@ -4339,6 +4846,8 @@ pub struct LogicCompare<'a> {
     pub ongreaterthan: &'a str,
     #[serde(default)]
     pub onlessthan: Option<&'a str>,
+    #[serde(default)]
+    pub onnotequalto: Option<&'a str>,
     pub origin: Vector,
     pub targetname: &'a str,
 }
@@ -4373,6 +4882,8 @@ pub struct LogicRelay<'a> {
     #[serde(default)]
     pub onuser2: Option<&'a str>,
     #[serde(default)]
+    pub onuser3: Option<&'a str>,
+    #[serde(default)]
     pub onuser4: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
@@ -4382,10 +4893,14 @@ pub struct LogicRelay<'a> {
     pub startdisabled: bool,
     #[serde(default)]
     pub targetname: Option<&'a str>,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct LogicScript<'a> {
     pub origin: Vector,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(default)]
     pub targetname: Option<&'a str>,
     #[serde(default)]
@@ -4418,6 +4933,8 @@ pub struct LogicTimer<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub userandomtime: bool,
+    #[serde(default)]
+    pub vscripts: Option<u8>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct MapobjCartDispenser<'a> {
@@ -4455,8 +4972,16 @@ pub struct MapobjCartDispenser<'a> {
     pub touch_trigger: &'a str,
 }
 #[derive(Debug, Clone, Deserialize)]
-pub struct MaterialModifyControl {
+pub struct MaterialModifyControl<'a> {
+    #[serde(default)]
+    pub materialname: Option<&'a str>,
+    #[serde(default)]
+    pub materialvar: Option<&'a str>,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct MathCounter<'a> {
@@ -4474,21 +4999,25 @@ pub struct MathCounter<'a> {
     pub origin: Vector,
     #[serde(default)]
     pub outvalue: Option<&'a str>,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
     #[serde(default)]
-    pub startvalue: Option<u8>,
+    pub startvalue: Option<u16>,
     pub targetname: &'a str,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct MathRemap<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
-    pub in1: f32,
+    #[serde(default)]
+    pub in1: Option<f32>,
     pub in2: f32,
     pub origin: Vector,
-    pub out1: f32,
+    #[serde(default)]
+    pub out1: Option<f32>,
     pub out2: f32,
     pub outvalue: &'a str,
     pub spawnflags: u32,
@@ -4532,7 +5061,8 @@ pub struct MomentaryRotButton<'a> {
     pub speed: f32,
     pub startdirection: &'a str,
     pub startposition: f32,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct MoveRope<'a> {
@@ -4555,7 +5085,8 @@ pub struct MoveRope<'a> {
     pub maxdxlevel: bool,
     #[serde(default)]
     pub mindxlevel: Option<u8>,
-    pub movespeed: u16,
+    #[serde(default)]
+    pub movespeed: Option<u16>,
     #[serde(default)]
     pub nextkey: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -4576,6 +5107,8 @@ pub struct MoveRope<'a> {
     #[serde(default)]
     pub targetname: Option<&'a str>,
     pub texturescale: f32,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
     pub width: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -4648,16 +5181,24 @@ pub struct PathTrack<'a> {
     pub angles: Angles,
     #[serde(default)]
     pub comment: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(default)]
     pub model: Option<&'a str>,
     #[serde(default)]
     pub onpass: Option<&'a str>,
     #[serde(default)]
     pub onteleport: Option<&'a str>,
+    #[serde(default)]
+    pub onuser1: Option<&'a str>,
     pub orientationtype: i32,
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     #[serde(default)]
     pub radius: Option<f32>,
     #[serde(default)]
@@ -4669,6 +5210,22 @@ pub struct PathTrack<'a> {
     #[serde(default)]
     pub target: Option<&'a str>,
     pub targetname: &'a str,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct PhysBallsocket<'a> {
+    pub attach1: &'a str,
+    #[serde(default)]
+    pub attach2: Option<&'a str>,
+    #[serde(default)]
+    pub forcelimit: Option<f32>,
+    pub origin: Vector,
+    pub spawnflags: u32,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
+    #[serde(default)]
+    pub teleportfollowdistance: Option<f32>,
+    #[serde(default)]
+    pub torquelimit: Option<f32>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct PhysConstraint<'a> {
@@ -4689,7 +5246,10 @@ pub struct PhysConstraint<'a> {
 #[derive(Debug, Clone, Deserialize)]
 pub struct PhysHinge<'a> {
     pub attach1: &'a str,
-    pub forcelimit: f32,
+    #[serde(default)]
+    pub attach2: Option<&'a str>,
+    #[serde(default)]
+    pub forcelimit: Option<f32>,
     pub hingeaxis: Vector,
     pub hingefriction: f32,
     pub maxsoundthreshold: u8,
@@ -4704,8 +5264,18 @@ pub struct PhysHinge<'a> {
     pub spawnflags: u32,
     pub systemloadscale: f32,
     pub targetname: &'a str,
-    pub teleportfollowdistance: f32,
-    pub torquelimit: f32,
+    #[serde(default)]
+    pub teleportfollowdistance: Option<f32>,
+    #[serde(default)]
+    pub torquelimit: Option<f32>,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct PhysKeepupright<'a> {
+    pub angles: Angles,
+    pub angularlimit: f32,
+    pub attach1: &'a str,
+    pub origin: Vector,
+    pub spawnflags: u32,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct PhysRagdollmagnet<'a> {
@@ -4743,10 +5313,12 @@ pub struct PointCamera<'a> {
     pub fogstart: i32,
     pub fov: u8,
     pub origin: Vector,
-    pub parentname: &'a str,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     pub spawnflags: u32,
     pub targetname: &'a str,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub usescreenaspectratio: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -4805,8 +5377,16 @@ pub struct PointServercommand<'a> {
 #[derive(Debug, Clone, Deserialize)]
 pub struct PointSpotlight<'a> {
     #[serde(default)]
+    #[serde(rename = "0")]
+    pub _0: Option<i32>,
+    #[serde(default)]
     pub _light: Option<LightColor>,
+    #[serde(default)]
+    pub _lighthdr: Option<LightColor>,
     pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub disablereceiveshadows: bool,
@@ -4818,6 +5398,9 @@ pub struct PointSpotlight<'a> {
     pub fademaxdist: bool,
     #[serde(default)]
     pub fademindist: Option<i32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fadescale: bool,
     pub hdrcolorscale: f32,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
@@ -4832,8 +5415,11 @@ pub struct PointSpotlight<'a> {
     pub parentname: Option<&'a str>,
     #[serde(default)]
     pub pitch: Option<f32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
     pub renderamt: u8,
-    pub rendercolor: Vector,
+    pub rendercolor: &'a str,
     #[serde(default)]
     pub renderfx: Option<u8>,
     #[serde(default)]
@@ -4924,8 +5510,17 @@ pub struct PointViewcontrol<'a> {
     #[serde(default)]
     pub speed: Option<u8>,
     #[serde(default)]
+    pub target: Option<&'a str>,
+    #[serde(default)]
     pub targetname: Option<&'a str>,
     pub wait: u8,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct PointWorldtext {
+    pub angles: Angles,
+    pub color: LightColor,
+    pub origin: Vector,
+    pub textsize: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct PropDoorRotating<'a> {
@@ -4957,12 +5552,16 @@ pub struct PropDoorRotating<'a> {
 pub struct PropDynamic<'a> {
     pub angles: Angles,
     #[serde(default)]
-    pub area_time_to_cap: Option<u8>,
-    #[serde(deserialize_with = "deserialize_bool")]
+    pub area_time_to_cap: Option<f32>,
     #[serde(default)]
-    pub body: bool,
+    pub associatedmodel: Option<&'a str>,
+    #[serde(default)]
+    pub body: Option<u8>,
     #[serde(default)]
     pub breakmodelmessage: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(default)]
     pub damagefilter: Option<&'a str>,
     #[serde(default)]
@@ -5000,7 +5599,18 @@ pub struct PropDynamic<'a> {
     #[serde(default)]
     pub generatelightmaps: bool,
     #[serde(default)]
-    pub health: Option<u8>,
+    pub globalname: Option<&'a str>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub gmod_allowphysgun: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub gmod_allowtools: bool,
+    #[serde(default)]
+    pub health: Option<u16>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub hitboxset: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub ignorenormals: bool,
@@ -5020,11 +5630,17 @@ pub struct PropDynamic<'a> {
     pub linedivider4: Option<&'a str>,
     #[serde(default)]
     pub linedivider8: Option<&'a str>,
-    pub maxanimtime: u8,
+    #[serde(default)]
+    pub max_health: Option<u16>,
+    pub maxanimtime: u16,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub maxdxlevel: bool,
-    pub minanimtime: u8,
+    #[serde(default)]
+    pub mi0imtime: Option<u8>,
+    #[serde(default)]
+    pub mi100imtime: Option<u8>,
+    pub minanimtime: u16,
     #[serde(default)]
     pub mindxlevel: Option<u8>,
     #[serde(default)]
@@ -5038,7 +5654,13 @@ pub struct PropDynamic<'a> {
     #[serde(default)]
     pub onanimationdone: Option<&'a str>,
     #[serde(default)]
+    pub oncapteam1: Option<&'a str>,
+    #[serde(default)]
+    pub oncapteam2: Option<&'a str>,
+    #[serde(default)]
     pub ontakedamage: Option<&'a str>,
+    #[serde(default)]
+    pub onuser1: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
@@ -5047,6 +5669,12 @@ pub struct PropDynamic<'a> {
     pub performancemode: bool,
     #[serde(default)]
     pub physdamagescale: Option<f32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub playbackrate: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub pressubluelay: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub pressuredelay: bool,
@@ -5090,41 +5718,53 @@ pub struct PropDynamic<'a> {
 #[derive(Debug, Clone, Deserialize)]
 pub struct PropDynamicOrnament<'a> {
     pub angles: Angles,
+    #[serde(default)]
+    pub defaultanim: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablebonefollowers: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub explodedamage: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub exploderadius: bool,
     pub fademindist: i32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub fadescale: bool,
-    pub initialowner: &'a str,
+    #[serde(default)]
+    pub initialowner: Option<&'a str>,
     pub maxanimtime: u8,
     pub minanimtime: u8,
     pub model: &'a str,
     pub modelscale: f32,
     pub origin: Vector,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub performancemode: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub pressuredelay: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub randomanimation: bool,
     pub renderamt: u8,
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub renderfx: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub rendermode: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub setbodygroup: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     pub skin: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
-    pub solid: bool,
+    pub solid: u8,
     pub spawnflags: u32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -5180,9 +5820,8 @@ pub struct PropDynamicOverride<'a> {
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub performancemode: bool,
+    pub performancemode: Option<u8>,
     #[serde(default)]
     pub physdamagescale: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -5196,9 +5835,8 @@ pub struct PropDynamicOverride<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub renderfx: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub rendermode: bool,
+    pub rendermode: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub screenspacefade: bool,
@@ -5225,53 +5863,67 @@ pub struct PropDynamicOverride<'a> {
 #[derive(Debug, Clone, Deserialize)]
 pub struct PropPhysics<'a> {
     pub angles: Angles,
-    pub damagetoenablemotion: i32,
+    #[serde(default)]
+    pub damagetoenablemotion: Option<i32>,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub damagetype: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub disablereceiveshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub disableshadows: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub explodedamage: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub exploderadius: bool,
     #[serde(default)]
     pub fademaxdist: Option<u16>,
     pub fademindist: i32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub fadescale: bool,
-    pub forcetoenablemotion: f32,
+    #[serde(default)]
+    pub forcetoenablemotion: Option<f32>,
     pub inertiascale: f32,
-    pub massscale: f32,
+    #[serde(default)]
+    pub massscale: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub maxdxlevel: bool,
     #[serde(default)]
     pub mindxlevel: Option<u8>,
-    pub minhealthdmg: i32,
+    #[serde(default)]
+    pub minhealthdmg: Option<i32>,
     pub model: &'a str,
-    pub modelscale: f32,
+    #[serde(default)]
+    pub modelscale: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub nodamageforces: bool,
     pub origin: Vector,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub performancemode: bool,
     pub physdamagescale: f32,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub pressuredelay: bool,
     pub renderamt: u8,
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub renderfx: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub rendermode: bool,
     #[serde(deserialize_with = "deserialize_bool")]
-    pub shadowcastdist: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub skin: bool,
+    pub shadowcastdist: bool,
+    #[serde(default)]
+    pub skin: Option<u8>,
     pub spawnflags: u32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -5280,6 +5932,9 @@ pub struct PropPhysicsMultiplayer<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub body: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub cycle: bool,
     #[serde(default)]
     pub damagefilter: Option<&'a str>,
     #[serde(default)]
@@ -5343,15 +5998,17 @@ pub struct PropPhysicsMultiplayer<'a> {
     pub physicsmode: Option<i32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
+    pub playbackrate: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub pressuredelay: bool,
     pub renderamt: u8,
     pub rendercolor: Color,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub renderfx: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub rendermode: bool,
+    pub rendermode: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub screenspacefade: bool,
@@ -5395,7 +6052,8 @@ pub struct PropPhysicsOverride<'a> {
     #[serde(default)]
     pub health: bool,
     pub inertiascale: f32,
-    pub massscale: f32,
+    #[serde(default)]
+    pub massscale: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub maxdxlevel: bool,
@@ -5424,9 +6082,8 @@ pub struct PropPhysicsOverride<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub renderfx: bool,
-    #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
-    pub rendermode: bool,
+    pub rendermode: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub shadowcastdist: bool,
@@ -5440,6 +6097,9 @@ pub struct PropPhysicsOverride<'a> {
 #[derive(Debug, Clone, Deserialize)]
 pub struct PropRagdoll<'a> {
     pub angles: Angles,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub disableshadows: bool,
     pub fademindist: i32,
     pub fadescale: f32,
     pub model: &'a str,
@@ -5450,6 +6110,8 @@ pub struct PropRagdoll<'a> {
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct PropSoccerBall<'a> {
@@ -5488,13 +6150,25 @@ pub struct SkyCamera<'a> {
     pub fogenable: bool,
     pub fogend: f32,
     #[serde(default)]
+    pub foglerptime: Option<u8>,
+    #[serde(default)]
     pub fogmaxdensity: Option<f32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fogradial: bool,
     pub fogstart: f32,
+    #[serde(default)]
+    pub hdrcolorscale: Option<f32>,
     pub origin: Vector,
     pub scale: i32,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub skin: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub solid: bool,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(default)]
     pub targetname: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -5508,7 +6182,7 @@ pub struct SkyCamera<'a> {
 pub struct TeamControlPoint<'a> {
     pub angles: Angles,
     #[serde(default)]
-    pub area_time_to_cap: Option<u8>,
+    pub area_time_to_cap: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub disableshadows: bool,
@@ -5532,7 +6206,10 @@ pub struct TeamControlPoint<'a> {
     pub oncapreset: Option<&'a str>,
     #[serde(default)]
     pub oncapteam1: Option<&'a str>,
-    pub oncapteam2: &'a str,
+    #[serde(default)]
+    pub oncapteam2: Option<&'a str>,
+    #[serde(default)]
+    pub onownerchangedtoteam1: Option<&'a str>,
     #[serde(default)]
     pub onownerchangedtoteam2: Option<&'a str>,
     #[serde(default)]
@@ -5580,7 +6257,8 @@ pub struct TeamControlPoint<'a> {
     pub skin: bool,
     #[serde(default)]
     pub solid: Option<u8>,
-    pub spawnflags: u32,
+    #[serde(default)]
+    pub spawnflags: Option<u32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
@@ -5638,7 +6316,16 @@ pub struct TeamControlPointMaster<'a> {
     #[serde(default)]
     pub custom_position_y: Option<f32>,
     #[serde(default)]
+    pub fademindist: Option<i32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub fadescale: bool,
+    #[serde(default)]
     pub linedivider1: Option<&'a str>,
+    #[serde(default)]
+    pub maxanimtime: Option<u8>,
+    #[serde(default)]
+    pub minanimtime: Option<u8>,
     #[serde(default)]
     pub onwonbyteam1: Option<&'a str>,
     #[serde(default)]
@@ -5652,6 +6339,8 @@ pub struct TeamControlPointMaster<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub score_style: bool,
+    #[serde(default)]
+    pub solid: Option<u8>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
@@ -5782,7 +6471,8 @@ pub struct TeamTrainWatcher<'a> {
     #[serde(default)]
     pub ontrainstartrecede: Option<&'a str>,
     pub origin: Vector,
-    pub speed_forward_modifier: f32,
+    #[serde(default)]
+    pub speed_forward_modifier: Option<f32>,
     #[serde(default)]
     pub start_node: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -5793,6 +6483,7 @@ pub struct TeamTrainWatcher<'a> {
     pub teamnum: Option<u8>,
     pub train: &'a str,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub train_can_recede: bool,
     #[serde(default)]
     pub train_recede_time: Option<i32>,
@@ -5815,6 +6506,7 @@ pub struct TfGamerules<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub ctf_overtime: bool,
     #[serde(default)]
     pub hud_type: Option<i32>,
@@ -5840,7 +6532,8 @@ pub struct TfGamerules<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub ropes_holiday_lights_allowed: bool,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
     #[serde(default)]
     pub vscripts: Option<&'a str>,
 }
@@ -5887,6 +6580,8 @@ pub struct TfGlow<'a> {
     #[serde(default)]
     pub mode: bool,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub startdisabled: bool,
@@ -5966,10 +6661,15 @@ pub struct TfHalloweenPickup<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TfLogicArena<'a> {
-    pub capenabledelay: u8,
+    #[serde(default)]
+    pub capenabledelay: Option<u8>,
     pub onarenaroundstart: &'a str,
-    pub oncapenabled: &'a str,
+    #[serde(default)]
+    pub oncapenabled: Option<&'a str>,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub startdisabled: bool,
     #[serde(default)]
     pub targetname: Option<&'a str>,
 }
@@ -5999,6 +6699,8 @@ pub struct TfLogicHoliday<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
     pub holiday_type: i32,
+    #[serde(default)]
+    pub onmapspawn: Option<&'a str>,
     pub origin: Vector,
     #[serde(default)]
     pub spawnflags: Option<u32>,
@@ -6055,17 +6757,17 @@ pub struct TfLogicOnHoliday<'a> {
     #[serde(default)]
     pub isaprilfools: Option<&'a str>,
     #[serde(default)]
+    pub isfullmoon: Option<&'a str>,
+    #[serde(default)]
     pub ishalloween: Option<&'a str>,
     #[serde(default)]
     pub isnothing: Option<&'a str>,
-    #[serde(default)]
-    pub issmissmas: Option<&'a str>,
-    #[serde(default)]
-    pub istfbirthday: Option<&'a str>,
-    #[serde(default)]
-    pub isvalentines: Option<&'a str>,
+    pub issmissmas: &'a str,
+    pub istfbirthday: &'a str,
+    pub isvalentines: &'a str,
     pub origin: Vector,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TfLogicPlayerDestruction<'a> {
@@ -6099,6 +6801,10 @@ pub struct TfLogicPlayerDestruction<'a> {
     #[serde(default)]
     pub skin: bool,
     pub targetname: &'a str,
+    #[serde(default)]
+    pub thinkfunction: Option<&'a str>,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TfLogicRobotDestruction<'a> {
@@ -6176,9 +6882,16 @@ pub struct TfPumpkinBomb {
     #[serde(deserialize_with = "deserialize_bool")]
     pub automaterialize: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub fademaxdist: bool,
     pub fademindist: i32,
     pub origin: Vector,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub startdisabled: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub teamnum: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TfRobotDestructionRobotSpawn<'a> {
@@ -6433,6 +7146,8 @@ pub struct TriggerApplyImpulse<'a> {
     pub force: f32,
     pub impulse_dir: Vector,
     pub model: &'a str,
+    #[serde(default)]
+    pub onstarttouch: Option<&'a str>,
     pub origin: Vector,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -6452,7 +7167,8 @@ pub struct TriggerBrush<'a> {
 pub struct TriggerCaptureArea<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
-    pub area_cap_point: &'a str,
+    #[serde(default)]
+    pub area_cap_point: Option<&'a str>,
     pub area_time_to_cap: f32,
     #[serde(default)]
     pub filtername: Option<&'a str>,
@@ -6467,8 +7183,7 @@ pub struct TriggerCaptureArea<'a> {
     pub onbreakteam1: Option<&'a str>,
     #[serde(default)]
     pub onbreakteam2: Option<&'a str>,
-    #[serde(default)]
-    pub oncapteam1: Option<&'a str>,
+    pub oncapteam1: &'a str,
     pub oncapteam2: &'a str,
     #[serde(default)]
     pub onendcap: Option<&'a str>,
@@ -6509,9 +7224,9 @@ pub struct TriggerCaptureArea<'a> {
     pub team_numcap_2: u8,
     pub team_numcap_3: u8,
     #[serde(default)]
-    pub team_spawn_2: Option<i32>,
+    pub team_spawn_2: Option<f32>,
     #[serde(default)]
-    pub team_spawn_3: Option<i32>,
+    pub team_spawn_3: Option<f32>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub team_startcap_2: bool,
@@ -6521,7 +7236,8 @@ pub struct TriggerCaptureArea<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TriggerCatapult<'a> {
-    pub airctrlsupressiontime: f32,
+    #[serde(default)]
+    pub airctrlsupressiontime: Option<f32>,
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -6569,7 +7285,8 @@ pub struct TriggerGravity<'a> {
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TriggerHurt<'a> {
@@ -6662,7 +7379,8 @@ pub struct TriggerLook<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
     pub target: &'a str,
-    pub targetname: &'a str,
+    #[serde(default)]
+    pub targetname: Option<&'a str>,
     pub timeout: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -6693,6 +7411,8 @@ pub struct TriggerMultiple<'a> {
     pub origin: Vector,
     #[serde(default)]
     pub parentname: Option<&'a str>,
+    #[serde(default)]
+    pub responsecontext: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub solid: bool,
@@ -6702,6 +7422,8 @@ pub struct TriggerMultiple<'a> {
     pub startdisabled: bool,
     #[serde(default)]
     pub targetname: Option<&'a str>,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
     pub wait: f32,
 }
 #[derive(Debug, Clone, Deserialize)]
@@ -6749,8 +7471,20 @@ pub struct TriggerPlayerRespawnOverride<'a> {
     pub wait: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct TriggerProximity<'a> {
+    pub model: &'a str,
+    pub onendtouchall: &'a str,
+    pub onstarttouchall: &'a str,
+    pub origin: Vector,
+    pub radius: f32,
+    pub spawnflags: u32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub startdisabled: bool,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct TriggerPush<'a> {
-    pub alternateticksfix: f32,
+    #[serde(default)]
+    pub alternateticksfix: Option<f32>,
     #[serde(default)]
     pub angles: Option<Angles>,
     #[serde(default)]
@@ -6770,7 +7504,7 @@ pub struct TriggerPush<'a> {
     pub parentname: Option<&'a str>,
     pub pushdir: Vector,
     pub spawnflags: u32,
-    pub speed: u16,
+    pub speed: u32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
     #[serde(default)]
@@ -6795,6 +7529,14 @@ pub struct TriggerRdVaultTrigger<'a> {
     pub teamnum: u8,
 }
 #[derive(Debug, Clone, Deserialize)]
+pub struct TriggerRemove<'a> {
+    pub model: &'a str,
+    pub origin: Vector,
+    pub spawnflags: u32,
+    #[serde(deserialize_with = "deserialize_bool")]
+    pub startdisabled: bool,
+}
+#[derive(Debug, Clone, Deserialize)]
 pub struct TriggerRemoveTfPlayerCondition<'a> {
     #[serde(default)]
     pub angles: Option<Angles>,
@@ -6802,6 +7544,8 @@ pub struct TriggerRemoveTfPlayerCondition<'a> {
     pub model: &'a str,
     #[serde(default)]
     pub onstarttouch: Option<&'a str>,
+    #[serde(default)]
+    pub onuser1: Option<&'a str>,
     pub origin: Vector,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -6871,7 +7615,10 @@ pub struct TriggerTeleport<'a> {
     pub oncapteam2_pd: Option<&'a str>,
     #[serde(default)]
     pub onendtouch: Option<&'a str>,
-    pub onstarttouch: &'a str,
+    #[serde(default)]
+    pub onendtouchall: Option<&'a str>,
+    #[serde(default)]
+    pub onstarttouch: Option<&'a str>,
     #[serde(default)]
     pub onstarttouchall: Option<&'a str>,
     #[serde(default)]
@@ -6881,6 +7628,7 @@ pub struct TriggerTeleport<'a> {
     pub parentname: Option<&'a str>,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
     pub startdisabled: bool,
     #[serde(default)]
     pub target: Option<&'a str>,
@@ -6901,17 +7649,25 @@ pub struct TriggerTeleportRelative<'a> {
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TriggerTimerDoor<'a> {
+    #[serde(default)]
+    pub angles: Option<Angles>,
     pub area_cap_point: &'a str,
     pub area_time_to_cap: f32,
     pub door_name: &'a str,
-    pub filtername: &'a str,
+    #[serde(default)]
+    pub filtername: Option<&'a str>,
     pub model: &'a str,
     #[serde(default)]
     pub onbreakteam2: Option<&'a str>,
     pub oncapteam2: &'a str,
-    pub onendtouchall: &'a str,
+    #[serde(default)]
+    pub onendtouchall: Option<&'a str>,
+    #[serde(default)]
+    pub onnumcapperschanged: Option<&'a str>,
     pub onstarttouchall: &'a str,
     pub origin: Vector,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
     pub startdisabled: bool,
@@ -6925,16 +7681,24 @@ pub struct TriggerTimerDoor<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     pub team_numcap_3: bool,
     #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub team_spawn_2: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub team_spawn_3: bool,
+    #[serde(deserialize_with = "deserialize_bool")]
     pub team_startcap_2: bool,
     #[serde(deserialize_with = "deserialize_bool")]
     pub team_startcap_3: bool,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct TriggerVphysicsMotion<'a> {
-    pub filtername: &'a str,
+    #[serde(default)]
+    pub filtername: Option<&'a str>,
     pub model: &'a str,
     pub origin: Vector,
-    pub parentname: &'a str,
+    #[serde(default)]
+    pub parentname: Option<&'a str>,
     pub particletrailendsize: u8,
     pub particletraillifetime: u8,
     pub particletrailstartsize: u8,
@@ -6945,7 +7709,7 @@ pub struct TriggerVphysicsMotion<'a> {
     pub setlinearforce: f32,
     pub setlinearforceangles: Angles,
     pub setvelocitylimit: f32,
-    pub setvelocitylimitdelta: u32,
+    pub setvelocitylimitdelta: f32,
     pub setvelocityscale: f32,
     pub spawnflags: u32,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -6962,6 +7726,10 @@ pub struct WaterLodControl<'a> {
     pub origin: Option<Vector>,
     #[serde(default)]
     pub targetname: Option<&'a str>,
+    #[serde(default)]
+    pub thinkfunction: Option<&'a str>,
+    #[serde(default)]
+    pub vscripts: Option<&'a str>,
 }
 #[derive(Debug, Clone, Deserialize)]
 pub struct WheelOfDoom<'a> {
@@ -6979,7 +7747,11 @@ pub struct Worldspawn<'a> {
     #[serde(default)]
     pub _minlight: Option<f32>,
     #[serde(default)]
+    pub arenatimelimit: Option<u16>,
+    #[serde(default)]
     pub author: Option<&'a str>,
+    #[serde(default)]
+    pub bsp_compiler: Option<&'a str>,
     #[serde(default)]
     pub chaptertitle: Option<&'a str>,
     #[serde(deserialize_with = "deserialize_bool")]
@@ -6999,6 +7771,9 @@ pub struct Worldspawn<'a> {
     pub fogend: Option<f32>,
     #[serde(default)]
     pub fogstart: Option<f32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub gametitle: bool,
     pub mapversion: u16,
     #[serde(default)]
     pub maxoccludeearea: Option<f32>,
@@ -7016,14 +7791,21 @@ pub struct Worldspawn<'a> {
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub newunit: bool,
+    #[serde(default)]
+    pub rad_compiler: Option<&'a str>,
     pub skyname: &'a str,
     #[serde(deserialize_with = "deserialize_bool")]
     #[serde(default)]
     pub sounds: bool,
     #[serde(default)]
     pub spawnflags: Option<u32>,
+    #[serde(deserialize_with = "deserialize_bool")]
+    #[serde(default)]
+    pub startdark: bool,
     #[serde(default)]
     pub targetname: Option<&'a str>,
+    #[serde(default)]
+    pub vis_compiler: Option<&'a str>,
     pub world_maxs: Vector,
     pub world_mins: Vector,
 }
