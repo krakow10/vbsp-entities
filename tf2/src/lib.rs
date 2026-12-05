@@ -32,9 +32,9 @@ impl<'a> AsPropPlacement<'a> for PropPhysics<'a> {
         PropPlacement {
             model: self.model,
             rotation: self.angles.as_quaternion(),
-            scale: self.modelscale,
+            scale: self.modelscale.unwrap_or(1.0),
             origin: self.origin,
-            skin: self.skin as i32,
+            skin: self.skin.unwrap_or_default().into(),
         }
     }
 }
